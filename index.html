@@ -1,956 +1,332 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chaos Hosting - Free Minecraft Servers</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-main: #0b0f19;
-            --bg-card: #131b2e;
-            --bg-card-hover: #1a2540;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: #1e293b;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELOX HOSTING</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    body {
+      background: #080d18;
+      color: white;
+    }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 5%;
-            background-color: rgba(11, 15, 25, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+    header {
+      background: #101a2e;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #263653;
+    }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
+    .logo {
+      color: #38bdf8;
+      font-size: 25px;
+      font-weight: bold;
+    }
 
-        .logo span {
-            color: var(--accent);
-        }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 20px;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background: linear-gradient(135deg, #101a2e, #080d18);
+    }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-            cursor: pointer;
-        }
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
 
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
+    .hero h1 span {
+      color: #38bdf8;
+    }
 
-        .btn {
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
+    .hero p {
+      color: #94a3b8;
+      margin-bottom: 25px;
+    }
 
-        .btn:hover {
-            background-color: var(--accent-hover);
-        }
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      background: #0284c7;
+      color: white;
+    }
 
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-main);
-        }
+    button:hover {
+      background: #0369a1;
+    }
 
-        .btn-outline:hover {
-            background-color: var(--border);
-        }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 20px;
+    }
 
-        .btn-danger {
-            background-color: var(--danger);
-        }
-        .btn-danger:hover {
-            background-color: #dc2626;
-        }
+    .section-title {
+      margin-bottom: 20px;
+      font-size: 25px;
+    }
 
-        .view {
-            display: none;
-            flex: 1;
-            padding: 40px 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-        }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
 
-        .view.active {
-            display: block;
-        }
+    .card {
+      background: #111c30;
+      border: 1px solid #263653;
+      padding: 25px;
+      border-radius: 12px;
+    }
 
-        .hero {
-            text-align: center;
-            padding: 60px 0;
-        }
+    .card h3 {
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
 
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            background: linear-gradient(to right, #60a5fa, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .card p {
+      color: #94a3b8;
+      line-height: 1.6;
+    }
 
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-        }
+    .dashboard {
+      margin-top: 35px;
+      background: #111c30;
+      border: 1px solid #263653;
+      padding: 25px;
+      border-radius: 12px;
+    }
 
-        /* Modal Overlay & Cloudflare */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(5px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
+    .server-info {
+      margin: 18px 0;
+      line-height: 2;
+      color: #cbd5e1;
+    }
 
-        .cloudflare-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 40px;
-            border-radius: 16px;
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-        }
+    .status {
+      color: #facc15;
+      font-weight: bold;
+    }
 
-        .cloudflare-box h2 {
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
 
-        .cloudflare-box p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 25px;
-        }
+    .stop {
+      background: #dc2626;
+    }
 
-        .cf-checkbox-container {
-            background: var(--bg-main);
-            border: 1px solid var(--border);
-            padding: 15px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            margin-bottom: 20px;
-        }
+    .restart {
+      background: #7c3aed;
+    }
 
-        .spinner {
-            width: 24px;
-            height: 24px;
-            border: 3px solid var(--border);
-            border-top: 3px solid var(--accent);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            display: none;
-        }
+    .console {
+      margin-top: 20px;
+      background: #050810;
+      border-radius: 8px;
+      padding: 15px;
+      min-height: 100px;
+      color: #4ade80;
+      font-family: monospace;
+      overflow-wrap: anywhere;
+    }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+    .create-form {
+      margin-top: 30px;
+      background: #111c30;
+      border: 1px solid #263653;
+      padding: 25px;
+      border-radius: 12px;
+    }
 
-        /* Dashboard View */
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
+    input, select {
+      width: 100%;
+      padding: 13px;
+      margin: 12px 0;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      background: #080d18;
+      color: white;
+    }
 
-        .servers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      margin-top: 30px;
+      border-top: 1px solid #263653;
+    }
 
-        .server-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            transition: transform 0.2s, border-color 0.2s;
-            cursor: pointer;
-        }
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 30px;
+      }
 
-        .server-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
 
-        .server-info-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .server-name {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .status-badge {
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-        }
-
-        .status-online {
-            background-color: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-        }
-
-        .server-specs {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        /* Server Panel Container */
-        .panel-layout {
-            display: flex;
-            gap: 20px;
-        }
-
-        .panel-sidebar {
-            width: 240px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            height: fit-content;
-        }
-
-        .sidebar-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-            font-weight: 700;
-        }
-
-        .sidebar-item {
-            padding: 10px 14px;
-            border-radius: 8px;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.2s;
-        }
-
-        .sidebar-item:hover, .sidebar-item.active {
-            background-color: var(--bg-card-hover);
-            color: var(--text-main);
-        }
-
-        .panel-main-content {
-            flex: 1;
-        }
-
-        .panel-container {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .panel-header-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: var(--bg-main);
-            border-bottom: 1px solid var(--border);
-            padding: 15px 20px;
-        }
-
-        .panel-body {
-            padding: 30px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .stat-card {
-            background-color: var(--bg-main);
-            border: 1px solid var(--border);
-            padding: 15px;
-            border-radius: 8px;
-        }
-
-        .stat-card label {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .stat-card val {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .console-box {
-            background-color: var(--bg-main);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 15px;
-            font-family: monospace;
-            height: 300px;
-            overflow-y: auto;
-            color: #4ade80;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
-        }
-
-        .console-input-group {
-            display: flex;
-            gap: 10px;
-        }
-
-        .console-input-group input {
-            flex: 1;
-            background-color: var(--bg-main);
-            border: 1px solid var(--border);
-            padding: 10px 15px;
-            border-radius: 8px;
-            color: white;
-            outline: none;
-        }
-
-        /* Files List */
-        .files-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .file-item {
-            background-color: var(--bg-main);
-            border: 1px solid var(--border);
-            padding: 12px 18px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-        }
-
-        .file-item:hover {
-            border-color: var(--accent);
-        }
-
-        /* Create Server Modal */
-        .modal-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 30px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 500px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: var(--text-muted);
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            background: var(--bg-main);
-            border: 1px solid var(--border);
-            padding: 12px;
-            border-radius: 8px;
-            color: white;
-            outline: none;
-        }
-
-        .range-slider {
-            width: 100%;
-            accent-color: var(--accent);
-            margin-top: 5px;
-        }
-    </style>
+      nav a {
+        margin: 0 8px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo" onclick="switchView('home')">
-            <i class="fa-solid fa-cube" style="color: var(--accent);"></i> Chaos<span>Hosting</span>
-        </div>
-        <div class="nav-links" id="navLinks">
-            <!-- Loaded dynamically via JS -->
-        </div>
-    </nav>
+<header>
+  <div class="logo">VELOX HOSTING</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#servers">Servers</a>
+    <a href="#create">Create</a>
+  </nav>
+</header>
 
-    <!-- Cloudflare Security Modal -->
-    <div class="modal-overlay" id="cfModal">
-        <div class="cloudflare-box">
-            <h2>Checking your browser</h2>
-            <p>Please complete the security check to access Chaos Hosting.</p>
-            <div class="cf-checkbox-container" onclick="verifyCloudflare()">
-                <span>Verify you are human</span>
-                <div class="spinner" id="cfSpinner"></div>
-                <i class="fa-regular fa-circle" id="cfCircle" style="font-size: 20px; color: var(--text-muted);"></i>
-            </div>
-            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0;">Performance & security by Cloudflare</p>
-        </div>
+<section class="hero" id="home">
+  <h1>Free Minecraft <span>Hosting</span></h1>
+  <p>Create your Minecraft server with VELOX HOSTING.</p>
+  <button onclick="document.getElementById('create').scrollIntoView()">
+    Create Server
+  </button>
+</section>
+
+<div class="container">
+
+  <h2 class="section-title">Hosting Features</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Java Edition</h3>
+      <p>Support for Minecraft Java servers.</p>
     </div>
 
-    <!-- Login / Register Modal -->
-    <div class="modal-overlay" id="authModal">
-        <div class="modal-box">
-            <h3 id="authTitle" style="margin-bottom: 20px;">Account Login</h3>
-            <div class="form-group">
-                <label>Email Address</label>
-                <input type="email" id="authEmail" placeholder="your@email.com">
-            </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="authPassword" placeholder="********">
-            </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button class="btn btn-outline" onclick="closeAuthModal()">Cancel</button>
-                <button class="btn" onclick="submitAuth()">Continue</button>
-            </div>
-        </div>
+    <div class="card">
+      <h3>Bedrock Edition</h3>
+      <p>Support for Minecraft Bedrock servers.</p>
     </div>
 
-    <!-- File Editor Modal -->
-    <div class="modal-overlay" id="fileEditorModal">
-        <div class="modal-box" style="max-width: 600px;">
-            <h3 id="editingFileName" style="margin-bottom: 15px;">Editing File</h3>
-            <textarea id="fileContentArea" style="width: 100%; height: 200px; background: var(--bg-main); color: #4ade80; border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-family: monospace; outline: none;"></textarea>
-            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
-                <button class="btn btn-outline" onclick="closeFileEditor()">Cancel</button>
-                <button class="btn" onclick="saveFileContent()">Save Changes</button>
-            </div>
-        </div>
+    <div class="card">
+      <h3>Free Panel</h3>
+      <p>Manage your server from one dashboard.</p>
+    </div>
+  </div>
+
+  <section class="dashboard" id="servers">
+    <h2>My Server Dashboard</h2>
+
+    <div class="server-info">
+      Server Name: <span id="serverName">My Minecraft Server</span><br>
+      Edition: <span id="serverEdition">Java</span><br>
+      Status: <span class="status" id="status">Offline</span>
     </div>
 
-    <!-- 1. Home View -->
-    <div id="home" class="view active">
-        <div class="hero">
-            <h1>Free Minecraft Server Hosting</h1>
-            <p>Deploy your own high-performance Minecraft server in seconds on Chaos Hosting. Free forever with custom RAM & Storage.</p>
-            <button class="btn" style="font-size: 1.1rem; padding: 14px 28px;" onclick="checkAuthAndGoDashboard()">
-                <i class="fa-solid fa-rocket"></i> Get Started Free
-            </button>
-        </div>
+    <div class="controls">
+      <button onclick="startServer()">Start</button>
+      <button class="stop" onclick="stopServer()">Stop</button>
+      <button class="restart" onclick="restartServer()">Restart</button>
     </div>
 
-    <!-- 2. Dashboard View -->
-    <div id="dashboard" class="view">
-        <div class="dashboard-header">
-            <h2>Your Servers</h2>
-            <button class="btn" onclick="openCreateModal()"><i class="fa-solid fa-plus"></i> New Server</button>
-        </div>
-        <div class="servers-grid" id="serversGrid">
-            <!-- Dynamically populated servers -->
-        </div>
+    <div class="console" id="console">
+      VELOX Console<br>
+      Demo panel loaded.
     </div>
+  </section>
 
-    <!-- 3. Server Control Panel View -->
-    <div id="serverPanel" class="view">
-        <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-            <button class="btn btn-outline" style="padding: 6px 12px;" onclick="switchView('dashboard')"><i class="fa-solid fa-arrow-left"></i> Back</button>
-            <h2 id="panelServerName">Server Name</h2>
-        </div>
+  <section class="create-form" id="create">
+    <h2>Create Minecraft Server</h2>
 
-        <div class="panel-layout">
-            <!-- Sidebar Navigation -->
-            <div class="panel-sidebar">
-                <div class="sidebar-title">Server Management</div>
-                <div class="sidebar-item active" onclick="switchPanelTab('home')" id="tabHome"><i class="fa-solid fa-house"></i> Overview</div>
-                <div class="sidebar-item" onclick="switchPanelTab('console')" id="tabConsole"><i class="fa-solid fa-terminal"></i> Console</div>
-                <div class="sidebar-item" onclick="switchPanelTab('files')" id="tabFiles"><i class="fa-solid fa-folder-open"></i> Files</div>
-                <div class="sidebar-item" onclick="switchPanelTab('settings')" id="tabSettings"><i class="fa-solid fa-gear"></i> Settings</div>
-                <div class="sidebar-item" onclick="switchPanelTab('players')" id="tabPlayers"><i class="fa-solid fa-users"></i> Players</div>
-            </div>
+    <input type="text" id="name" placeholder="Enter server name">
 
-            <!-- Main Panel Content -->
-            <div class="panel-main-content">
-                <div class="panel-container">
-                    <div class="panel-header-bar">
-                        <span id="panelIpDisplay" style="font-family: monospace; color: var(--accent); font-weight: 600;">play.servername.net:25565</span>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="btn" style="background-color: var(--success);" onclick="startServer()"><i class="fa-solid fa-play"></i> Start</button>
-                            <button class="btn" style="background-color: var(--warning); color: #000;" onclick="restartServer()"><i class="fa-solid fa-rotate-right"></i> Restart</button>
-                            <button class="btn btn-danger" onclick="stopServer()"><i class="fa-solid fa-power-off"></i> Stop</button>
-                        </div>
-                    </div>
+    <select id="edition">
+      <option value="Java">Minecraft Java</option>
+      <option value="Bedrock">Minecraft Bedrock</option>
+    </select>
 
-                    <div class="panel-body">
-                        <!-- Overview Tab with IP visible -->
-                        <div id="panelSecHome">
-                            <div class="stats-grid">
-                                <div class="stat-card" style="grid-column: 1 / -1;">
-                                    <label>Server IP Address</label>
-                                    <val id="statIp" style="font-family: monospace; color: var(--accent); font-size: 1.1rem;">play.servername.net:25565</val>
-                                </div>
-                                <div class="stat-card">
-                                    <label>Allocated RAM</label>
-                                    <val id="statRam">4 GB</val>
-                                </div>
-                                <div class="stat-card">
-                                    <label>Storage Space</label>
-                                    <val id="statStorage">20 GB</val>
-                                </div>
-                                <div class="stat-card">
-                                    <label>CPU Cores</label>
-                                    <val>2 vCPU</val>
-                                </div>
-                                <div class="stat-card">
-                                    <label>Status</label>
-                                    <val id="statStatus" style="color: var(--success);">Online</val>
-                                </div>
-                            </div>
-                        </div>
+    <button onclick="createServer()">Create Server</button>
+  </section>
 
-                        <!-- Console Tab -->
-                        <div id="panelSecConsole" style="display: none;">
-                            <div class="console-box" id="consoleLogs">
-                                [System] Initializing container environment...<br>
-                                [System] Assigned Domain: play.servername.net:25565<br>
-                                [Server] Done (3.421s)! For help, type "help"
-                            </div>
-                            <div class="console-input-group">
-                                <input type="text" placeholder="Type command here (e.g. op Admin)..." id="commandInput">
-                                <button class="btn" onclick="sendCommand()">Send</button>
-                            </div>
-                        </div>
+</div>
 
-                        <!-- Files Tab -->
-                        <div id="panelSecFiles" style="display: none;">
-                            <h3 style="margin-bottom: 15px;">File Manager</h3>
-                            <div class="files-list" id="filesListContainer">
-                                <div class="file-item" onclick="openFileEditor('server.properties')">
-                                    <span><i class="fa-solid fa-file-lines" style="color: var(--accent); margin-right: 8px;"></i> server.properties</span>
-                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Edit</span>
-                                </div>
-                                <div class="file-item" onclick="openFileEditor('eula.txt')">
-                                    <span><i class="fa-solid fa-file-lines" style="color: var(--accent); margin-right: 8px;"></i> eula.txt</span>
-                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Edit</span>
-                                </div>
-                                <div class="file-item" onclick="openPluginsFolder()">
-                                    <span><i class="fa-solid fa-folder" style="color: var(--warning); margin-right: 8px;"></i> plugins / mods</span>
-                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Open &rarr;</span>
-                                </div>
-                            </div>
-                        </div>
+<footer>
+  VELOX HOSTING © 2026 | Free Minecraft Hosting Project
+</footer>
 
-                        <!-- Settings Tab -->
-                        <div id="panelSecSettings" style="display: none;">
-                            <h3>Server Settings</h3>
-                            <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Manage your Minecraft server properties and configurations here.</p>
-                        </div>
+<script>
+  let serverRunning = false;
 
-                        <!-- Players Tab -->
-                        <div id="panelSecPlayers" style="display: none;">
-                            <h3>Players Management</h3>
-                            <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Manage whitelist, operators (ops), and bans.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+  function log(message) {
+    const consoleBox = document.getElementById("console");
+    consoleBox.innerHTML += "<br>" + message;
+    consoleBox.scrollTop = consoleBox.scrollHeight;
+  }
 
-    <!-- Create Server Modal -->
-    <div class="modal-overlay" id="createModal">
-        <div class="modal-box">
-            <h3 style="margin-bottom: 20px;">Create New Minecraft Server</h3>
-            <div class="form-group">
-                <label>Server Name</label>
-                <input type="text" id="newServerName" placeholder="e.g. MySurvival">
-            </div>
-            <div class="form-group">
-                <label>Software / Version</label>
-                <select id="newServerVersion">
-                    <option>PaperMC 1.21 (Latest)</option>
-                    <option>PaperMC 1.20.4</option>
-                    <option>Bedrock Edition</option>
-                    <option>Forge / Modded</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>RAM Allocation: <span id="ramVal">4</span> GB (Max 64 GB)</label>
-                <input type="range" class="range-slider" id="newServerRam" min="1" max="64" value="4" oninput="document.getElementById('ramVal').innerText = this.value">
-            </div>
-            <div class="form-group">
-                <label>Storage Space: <span id="storageVal">20</span> GB (Max 100 GB)</label>
-                <input type="range" class="range-slider" id="newServerStorage" min="10" max="100" value="20" oninput="document.getElementById('storageVal').innerText = this.value">
-            </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button class="btn btn-outline" onclick="closeCreateModal()">Cancel</button>
-                <button class="btn" onclick="createServer()">Deploy Server</button>
-            </div>
-        </div>
-    </div>
+  function createServer() {
+    const name = document.getElementById("name").value.trim();
+    const edition = document.getElementById("edition").value;
 
-    <script>
-        let currentUser = localStorage.getItem('chaos_user');
-        let servers = JSON.parse(localStorage.getItem('chaos_servers')) || [];
-        let currentServerIndex = null;
-        let authActionType = '';
+    if (!name) {
+      alert("Please enter a server name!");
+      return;
+    }
 
-        window.onload = function() {
-            if (currentUser) {
-                updateNavUser(currentUser);
-            } else {
-                logoutNav();
-            }
-        };
+    document.getElementById("serverName").textContent = name;
+    document.getElementById("serverEdition").textContent = edition;
+    document.getElementById("status").textContent = "Offline";
 
-        function switchView(viewId) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
-            window.scrollTo(0, 0);
-        }
+    serverRunning = false;
+    log("Demo server created: " + name);
+    alert("Demo server created! Backend is not connected yet.");
+  }
 
-        function openAuthModal(type) {
-            authActionType = type;
-            document.getElementById('authTitle').innerText = type === 'login' ? 'Account Login' : 'Create Account';
-            document.getElementById('cfModal').style.display = 'flex';
-            document.getElementById('cfSpinner').style.display = 'none';
-            document.getElementById('cfCircle').style.display = 'block';
-            document.getElementById('cfCircle').className = "fa-regular fa-circle";
-            document.getElementById('cfCircle').style.color = "var(--text-muted)";
-        }
+  function startServer() {
+    if (serverRunning) {
+      log("Server is already running in demo mode.");
+      return;
+    }
 
-        function verifyCloudflare() {
-            let spinner = document.getElementById('cfSpinner');
-            let circle = document.getElementById('cfCircle');
-            circle.style.display = 'none';
-            spinner.style.display = 'block';
+    serverRunning = true;
+    document.getElementById("status").textContent = "Demo Running";
+    log("Demo start button clicked.");
+    log("Real Minecraft server backend is not connected.");
+  }
 
-            setTimeout(() => {
-                spinner.style.display = 'none';
-                circle.style.display = 'block';
-                circle.className = "fa-solid fa-circle-check";
-                circle.style.color = "var(--success)";
+  function stopServer() {
+    serverRunning = false;
+    document.getElementById("status").textContent = "Offline";
+    log("Demo server stopped.");
+  }
 
-                setTimeout(() => {
-                    document.getElementById('cfModal').style.display = 'none';
-                    document.getElementById('authModal').style.display = 'flex';
-                }, 500);
-            }, 1000);
-        }
+  function restartServer() {
+    serverRunning = true;
+    document.getElementById("status").textContent = "Demo Running";
+    log("Demo server restarted.");
+  }
+</script>
 
-        function closeAuthModal() {
-            document.getElementById('authModal').style.display = 'none';
-            document.getElementById('cfModal').style.display = 'none';
-        }
-
-        function submitAuth() {
-            let email = document.getElementById('authEmail').value.trim();
-            if(email === "") {
-                alert("Please enter your email!");
-                return;
-            }
-            currentUser = email;
-            localStorage.setItem('chaos_user', email);
-            closeAuthModal();
-            updateNavUser(email);
-            switchView('dashboard');
-            renderServers();
-        }
-
-        function updateNavUser(email) {
-            document.getElementById('navLinks').innerHTML = `
-                <span style="color: var(--text-muted); font-size: 0.9rem;"><i class="fa-solid fa-user-circle"></i> ${email}</span>
-                <button class="btn btn-outline" onclick="logout()">Logout</button>
-            `;
-        }
-
-        function logoutNav() {
-            document.getElementById('navLinks').innerHTML = `
-                <a onclick="switchView('home')">Home</a>
-                <a onclick="openAuthModal('login')">Login</a>
-                <button class="btn" onclick="openAuthModal('register')"><i class="fa-solid fa-user-plus"></i> Register</button>
-            `;
-        }
-
-        function logout() {
-            currentUser = null;
-            localStorage.removeItem('chaos_user');
-            logoutNav();
-            switchView('home');
-        }
-
-        function checkAuthAndGoDashboard() {
-            if(!currentUser) {
-                openAuthModal('register');
-            } else {
-                switchView('dashboard');
-                renderServers();
-            }
-        }
-
-        function renderServers() {
-            let grid = document.getElementById('serversGrid');
-            grid.innerHTML = "";
-            if(servers.length === 0) {
-                grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1;">No servers found. Click "New Server" to create one!</p>`;
-                return;
-            }
-            servers.forEach((srv, idx) => {
-                let cleanName = srv.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-                let domainIp = `play.${cleanName}.net`;
-                grid.innerHTML += `
-                    <div class="server-card" onclick="openServerPanel(${idx})">
-                        <div class="server-info-top">
-                            <span class="server-name">${srv.name}</span>
-                            <span class="status-badge status-online">Online</span>
-                        </div>
-                        <div class="server-specs">
-                            <span><i class="fa-solid fa-microchip"></i> ${srv.ram} GB RAM / ${srv.storage} GB Storage</span>
-                            <span><i class="fa-solid fa-gamepad"></i> ${srv.version}</span>
-                            <span style="font-family: monospace; color: var(--accent); font-size: 0.8rem;">${domainIp}</span>
-                        </div>
-                        <span style="font-size: 0.85rem; color: var(--accent);">Manage Server &rarr;</span>
-                    </div>
-                `;
-            });
-        }
-
-        function openCreateModal() {
-            document.getElementById('createModal').style.display = 'flex';
-        }
-
-        function closeCreateModal() {
-            document.getElementById('createModal').style.display = 'none';
-        }
-
-        function createServer() {
-            let name = document.getElementById('newServerName').value.trim();
-            let version = document.getElementById('newServerVersion').value;
-            let ram = document.getElementById('newServerRam').value;
-            let storage = document.getElementById('newServerStorage').value;
-
-            if(name === "") {
-                alert("Please enter a server name!");
-                return;
-            }
-
-            servers.push({ name, version, ram, storage });
-            localStorage.setItem('chaos_servers', JSON.stringify(servers));
-            closeCreateModal();
-            document.getElementById('newServerName').value = "";
-            renderServers();
-            switchView('dashboard');
-        }
-
-        function openServerPanel(idx) {
-            currentServerIndex = idx;
-            let srv = servers[idx];
-            document.getElementById('panelServerName').innerText = srv.name;
-            let cleanName = srv.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-            let domainIp = `play.${cleanName}.net:25565`;
-            document.getElementById('panelIpDisplay').innerText = domainIp;
-            document.getElementById('statIp').innerText = domainIp;
-            document.getElementById('statRam').innerText = srv.ram + " GB";
-            document.getElementById('statStorage').innerText = srv.storage + " GB";
-            openRootFiles();
-            switchPanelTab('home');
-            switchView('serverPanel');
-        }
-
-        function switchPanelTab(tab) {
-            ['Home', 'Console', 'Files', 'Settings', 'Players'].forEach(t => {
-                document.getElementById('panelSec' + t).style.display = 'none';
-                document.getElementById('tab' + t).classList.remove('active');
-            });
-            document.getElementById('panelSec' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
-            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
-        }
-
-        function startServer() {
-            let consoleBox = document.getElementById('consoleLogs');
-            let statusVal = document.getElementById('statStatus');
-            
-            statusVal.innerText = "Online";
-            statusVal.style.color = "var(--success)";
-            consoleBox.innerHTML += `<br>[System] Starting server container...`;
-            consoleBox.innerHTML += `<br>[Server] Done! Server is online and listening.`;
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-        }
-
-        function restartServer() {
-            let consoleBox = document.getElementById('consoleLogs');
-            let statusVal = document.getElementById('statStatus');
-            
-            statusVal.innerText = "Restarting...";
-            statusVal.style.color = "var(--warning)";
-            consoleBox.innerHTML += `<br>[System] Stopping server container...`;
-            
-            setTimeout(() => {
-                consoleBox.innerHTML += `<br>[System] Starting server container...`;
-                consoleBox.innerHTML += `<br>[Server] Done (2.812s)! Server is online.`;
-                statusVal.innerText = "Online";
-                statusVal.style.color = "var(--success)";
-                consoleBox.scrollTop = consoleBox.scrollHeight;
-            }, 1500);
-        }
-
-        function stopServer() {
-            document.getElementById('statStatus').innerText = "Offline";
-            document.getElementById('statStatus').style.color = "var(--danger)";
-            let consoleBox = document.getElementById('consoleLogs');
-            consoleBox.innerHTML += `<br>[System] Server stopped by user.`;
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-        }
-
-        function sendCommand() {
-            let input = document.getElementById('commandInput');
-            let consoleBox = document.getElementById('consoleLogs');
-            if(input.value.trim() !== "") {
-                consoleBox.innerHTML += `<br>> ${input.value}`;
-                consoleBox.innerHTML += `<br>[Server] Command executed successfully.`;
-                input.value = "";
-                consoleBox.scrollTop = consoleBox.scrollHeight;
-            }
-        }
-
-        function openFileEditor(fileName) {
-            document.getElementById('editingFileName').innerText = "Editing: " + fileName;
-            let sampleContent = fileName === 'server.properties' ? "server-port=25565\nonline-mode=true\nmax-players=20" : "eula=true";
-            document.getElementById('fileContentArea').value = sampleContent;
-            document.getElementById('fileEditorModal').style.display = 'flex';
-        }
-
-        function closeFileEditor() {
-            document.getElementById('fileEditorModal').style.display = 'none';
-        }
-
-        function saveFileContent() {
-            alert("File saved successfully!");
-            closeFileEditor();
-        }
-
-        function openPluginsFolder() {
-            let list = document.getElementById('filesListContainer');
-            list.innerHTML = `
-                <div class="file-item" onclick="openRootFiles()" style="background: var(--bg-card-hover);">
-                    <span><i class="fa-solid fa-arrow-left" style="margin-right: 8px;"></i> Back to main folder</span>
-                </div>
-                <div class="file-item">
-                    <span><i class="fa-solid fa-file-zipper" style="color: var(--accent); margin-right: 8px;"></i> EssentialsX.jar</span>
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">Plugin</span>
-                </div>
-                <div class="file-item">
-                    <span><i class="fa-solid fa-file-zipper" style="color: var(--accent); margin-right: 8px;"></i> WorldGuard.jar</span>
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">Plugin</span>
-                </div>
-            `;
-        }
-
-        function openRootFiles() {
-            let list = document.getElementById('filesListContainer');
-            list.innerHTML = `
-                <div class="file-item" onclick="openFileEditor('server.properties')">
-                    <span><i class="fa-solid fa-file-lines" style="color: var(--accent); margin-right: 8px;"></i> server.properties</span>
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">Edit</span>
-                </div>
-                <div class="file-item" onclick="openFileEditor('eula.txt')">
-                    <span><i class="fa-solid fa-file-lines" style="color: var(--accent); margin-right: 8px;"></i> eula.txt</span>
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">Edit</span>
-                </div>
-                <div class="file-item" onclick="openPluginsFolder()">
-                    <span><i class="fa-solid fa-folder" style="color: var(--warning); margin-right: 8px;"></i> plugins / mods</span>
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">Open &rarr;</span>
-                </div>
-            `;
-        }
-    </script>
 </body>
 </html>
